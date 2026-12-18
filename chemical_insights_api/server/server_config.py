@@ -22,7 +22,7 @@ class DefaultConfigDict(TypedDict):
 
 class SecondaryConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
-    base_url: str = "http://localhost:9300"
+    base_url: str = "https://ulri-ci-api-stg-01.azurewebsites.net"
 
     def resolve(self, path: str) -> UrlTemplate:
         return UrlTemplate(base_url=self.base_url, path=path)
@@ -46,7 +46,7 @@ class TertiaryConfigDict(TypedDict):
 
 class QuaternaryConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
-    base_url: str = "https://ulri-ci-api-stg-01.azurewebsites.net"
+    base_url: str = "http://localhost:9300"
 
     def resolve(self, path: str) -> UrlTemplate:
         return UrlTemplate(base_url=self.base_url, path=path)

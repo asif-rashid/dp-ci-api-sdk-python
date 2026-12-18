@@ -202,11 +202,11 @@ except Exception as e:
     raise e
 ```
 
-**Raw (`.with_raw_response`) variants: present on every operation** — the same call returns `ApiResult` instead of raising, with the same body on `Failure.error`. Of **194 operations**, **194 are Case A (typed)** and **0 are Case B (raw)**.
+**Raw (`.with_raw_response`) variants: present on every operation** — the same call returns `ApiResult` instead of raising, with the same body on `Failure.error`. Of **189 operations**, **189 are Case A (typed)** and **0 are Case B (raw)**.
 
 ---
 
-## Operations — by controller (37 pages, 194 operations)
+## Operations — by controller (36 pages, 189 operations)
 
 Each links to a sub-page with one block per operation, headed by its full accessor path: the HTTP verb and route (for a mock, a raw request or a provider-side log — never reconstruct it from the method name), the sync parsed signature with its required positional parameters, each parameter's role and — where it differs — wire name, both return types, and its error case — **Case A** names the alias and the status each arm maps from, **Case B** names `RawError`. Every block also carries a **Type sources** table — every *generated* type it names, with the module that declares it. A runtime type — a file alias, a date/time or byte converter — is not listed there.
 
@@ -265,7 +265,6 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 | `client.hazard_skin_sensitization` | `HazardSkinSensitization` / `AsyncHazardSkinSensitization` | 4 | [map/operations/hazard_skin_sensitization.md](map/operations/hazard_skin_sensitization.md) |
 | `client.hazard_tox_cast` | `HazardToxCast` / `AsyncHazardToxCast` | 6 | [map/operations/hazard_tox_cast.md](map/operations/hazard_tox_cast.md) |
 | `client.platform_api_keys` | `PlatformApiKeys` / `AsyncPlatformApiKeys` | 1 | [map/operations/platform_api_keys.md](map/operations/platform_api_keys.md) |
-| `client.platform_ui_config` | `PlatformUiConfig` / `AsyncPlatformUiConfig` | 5 | [map/operations/platform_ui_config.md](map/operations/platform_ui_config.md) |
 
 ---
 
@@ -275,11 +274,11 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 
 | Group | Count | Directory (module = `<type_name>.py`) |
 | --- | --- | --- |
-| Models (`SdkBaseModel` pydantic classes) | 290 | `chemical_insights_api/models/` |
+| Models (`SdkBaseModel` pydantic classes) | 283 | `chemical_insights_api/models/` |
 | Enums (`Enum` over `str`) — Python member names + wire values | 31 | `chemical_insights_api/models/enums/` |
 | Unions (discriminated) — `TypeAlias` over the arms, tagged via `WireDiscriminator(…)` | 28 | `chemical_insights_api/models/unions/` |
 | Unions (plain) — `TypeAlias` over the arms | 2 | `chemical_insights_api/models/unions/` |
-| Error aliases (one per Case A operation) | 194 | `chemical_insights_api/errors/` |
+| Error aliases (one per Case A operation) | 189 | `chemical_insights_api/errors/` |
 
 Conventions: a model is a `SdkBaseModel` (pydantic) class; a field whose wire name differs from its Python name carries it as `Field(alias=…)` (`next_cursor` ↔ `"nextCursor"`) — read the alias off the field rather than deriving it. An omittable field is annotated `Optional[T]` and defaults to `UNSET`, and one that may also be explicitly null is `OptionalNullable[T]`; both come from `core` and neither is `typing.Optional` — there is no `None` arm unless the spec declared the property nullable, so passing `None` to the first is a type error rather than a value that serializes.
 
@@ -319,9 +318,9 @@ A credential an operation requires but you did not configure fails that call wit
 | Server | Base URL | Override point |
 | --- | --- | --- |
 | `default` | `https://api.chemicalinsights.ul.org` | `{"default": {"base_url": …}}` |
-| `secondary` | `http://localhost:9300` | `{"secondary": {"base_url": …}}` |
+| `secondary` | `https://ulri-ci-api-stg-01.azurewebsites.net` | `{"secondary": {"base_url": …}}` |
 | `tertiary` | `https://ulri-ci-api-dev-01.azurewebsites.net` | `{"tertiary": {"base_url": …}}` |
-| `quaternary` | `https://ulri-ci-api-stg-01.azurewebsites.net` | `{"quaternary": {"base_url": …}}` |
+| `quaternary` | `http://localhost:9300` | `{"quaternary": {"base_url": …}}` |
 
 Override any of these by passing `server_config=` a dict nested exactly as the columns above read — `{"default": {"base_url": …}}` — with each row's variables sitting beside its `base_url`.
 

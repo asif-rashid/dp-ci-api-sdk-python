@@ -34,7 +34,6 @@ from .hazard_opera import AsyncHazardOpera, HazardOpera
 from .hazard_skin_sensitization import AsyncHazardSkinSensitization, HazardSkinSensitization
 from .hazard_tox_cast import AsyncHazardToxCast, HazardToxCast
 from .platform_api_keys import AsyncPlatformApiKeys, PlatformApiKeys
-from .platform_ui_config import AsyncPlatformUiConfig, PlatformUiConfig
 
 __all__ = [
     "AsyncChemicalCollections",
@@ -73,7 +72,6 @@ __all__ = [
     "AsyncHazardSkinSensitization",
     "AsyncHazardToxCast",
     "AsyncPlatformApiKeys",
-    "AsyncPlatformUiConfig",
     "ChemicalCollections",
     "ChemicalDetails",
     "ChemicalIdentifiers",
@@ -110,5 +108,4 @@ __all__ = [
     "HazardSkinSensitization",
     "HazardToxCast",
     "PlatformApiKeys",
-    "PlatformUiConfig",
 ]

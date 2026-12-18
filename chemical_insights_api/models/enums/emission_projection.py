@@ -7,7 +7,6 @@ from ...core import open_enum_validator
 class EmissionProjection(str, Enum):
     DETAIL = "detail"
     CIPHER_EMISSION_SUMMARY = "cipher-emission-summary"
-    CIPHER_EMISSION_SUMMARY2 = "CIPHER_EMISSION_SUMMARY"
 
     __str__ = str.__str__
 

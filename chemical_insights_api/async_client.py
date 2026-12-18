@@ -43,7 +43,6 @@ from .apis.hazard_opera import AsyncHazardOpera
 from .apis.hazard_skin_sensitization import AsyncHazardSkinSensitization
 from .apis.hazard_tox_cast import AsyncHazardToxCast
 from .apis.platform_api_keys import AsyncPlatformApiKeys
-from .apis.platform_ui_config import AsyncPlatformUiConfig
 from .auth import AsyncAuthSchemes
 from .base_client import DEFAULT_TIMEOUT, BaseChemicalInsightsApiClient
 from .core import (
@@ -256,10 +255,6 @@ class AsyncChemicalInsightsApiClient(BaseChemicalInsightsApiClient[AsyncRawClien
     @cached_property
     def platform_api_keys(self) -> AsyncPlatformApiKeys:
         return AsyncPlatformApiKeys(self._raw_client, self._server)
-
-    @cached_property
-    def platform_ui_config(self) -> AsyncPlatformUiConfig:
-        return AsyncPlatformUiConfig(self._raw_client, self._server)
 
     async def aclose(self) -> None:
         await self._raw_client.http_client.aclose()

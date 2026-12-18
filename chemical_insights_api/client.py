@@ -43,7 +43,6 @@ from .apis.hazard_opera import HazardOpera
 from .apis.hazard_skin_sensitization import HazardSkinSensitization
 from .apis.hazard_tox_cast import HazardToxCast
 from .apis.platform_api_keys import PlatformApiKeys
-from .apis.platform_ui_config import PlatformUiConfig
 from .auth import AuthSchemes
 from .base_client import DEFAULT_TIMEOUT, BaseChemicalInsightsApiClient
 from .core import (
@@ -254,10 +253,6 @@ class ChemicalInsightsApiClient(BaseChemicalInsightsApiClient[RawClient]):
     @cached_property
     def platform_api_keys(self) -> PlatformApiKeys:
         return PlatformApiKeys(self._raw_client, self._server)
-
-    @cached_property
-    def platform_ui_config(self) -> PlatformUiConfig:
-        return PlatformUiConfig(self._raw_client, self._server)
 
     def close(self) -> None:
         self._raw_client.http_client.close()
